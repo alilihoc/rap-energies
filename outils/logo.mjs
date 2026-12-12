@@ -1,5 +1,7 @@
-// Préparation du logo rond choisi par le client (anneau de vagues vert, orange, jaune, bleu, « RAP ÉNERGIES » au
-// centre), fourni sur fond crème opaque : images/68225512310000ec387824ff.png.
+// Préparation du logo rond du client (anneau de vagues vert, orange, jaune, bleu, « RAP ÉNERGIES » et un filet tricolore
+// au centre), fourni sur fond blanc opaque : images/logo-rond-2026-12.png (version envoyée le 12 décembre 2026 ; la
+// précédente, images/68225512310000ec387824ff.png, sur fond crème et sans filet tricolore, reste dans le dépôt).
+// Les trois grands fichiers sont ramenés à 560 px de côté (la source en fait 1254) pour garder un poids raisonnable.
 // Produit dans images/logo/ :
 //   logo.png, logo-clair.png : le logo entier, extérieur de l'anneau transparent, centre clair conservé (le nom reste
 //                              lisible sur fond clair comme sur le champ Encre du pied de page) ;
@@ -11,7 +13,8 @@
 import sharp from 'sharp';
 import { mkdirSync } from 'node:fs';
 
-const SRC = 'images/68225512310000ec387824ff.png';
+const SRC = 'images/logo-rond-2026-12.png';
+const COTE = 560; // côté des fichiers logo.png, logo-clair.png et symbole.png
 const OUT = 'images/logo';
 mkdirSync(OUT, { recursive: true });
 
@@ -68,11 +71,11 @@ boite.width = Math.min(boite.width, W - boite.left); boite.height = Math.min(boi
 console.log('boîte de l\'anneau :', { minX, minY, maxX, maxY }, '→ recadrage', boite);
 
 const base = (buf) => sharp(buf, { raw: { width: W, height: H, channels: 4 } });
-await base(entier).extract(boite).png({ compressionLevel: 9 }).toFile(`${OUT}/logo.png`);
-await base(entier).extract(boite).png({ compressionLevel: 9 }).toFile(`${OUT}/logo-clair.png`);
-await base(entier).extract(boite).png({ compressionLevel: 9 }).toFile(`${OUT}/symbole.png`);
+await base(entier).extract(boite).resize(COTE, COTE).png({ compressionLevel: 9 }).toFile(`${OUT}/logo.png`);
+await base(entier).extract(boite).resize(COTE, COTE).png({ compressionLevel: 9 }).toFile(`${OUT}/logo-clair.png`);
+await base(entier).extract(boite).resize(COTE, COTE).png({ compressionLevel: 9 }).toFile(`${OUT}/symbole.png`);
 for (const s of [64, 180, 512]) await base(entier).extract(boite).resize(s, s, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toFile(`${OUT}/symbole-${s}.png`);
-await base(anneau).extract(boite).png({ compressionLevel: 9 }).toFile(`${OUT}/anneau.png`);
+await base(anneau).extract(boite).resize(COTE, COTE).png({ compressionLevel: 9 }).toFile(`${OUT}/anneau.png`);
 // Aperçus pour contrôle visuel
 const apercu = async (fichier, fondHex, nom) => {
   const img = await sharp(fichier).metadata();

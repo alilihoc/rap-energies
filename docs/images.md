@@ -33,7 +33,7 @@ Remarques d'honnêteté : la photo « chauffe-eau » du triptyque du template 1 
 
 ## Logos (`images/logo/`)
 
-Détourés par `outils/logo.mjs` à partir de la variante ronde `images/68225512310000ec387824ff.png`, choisie par le client le 6 novembre 2026 (anneau de vagues, « RAP ÉNERGIES » au centre, fond crème opaque) : `logo.png` et `logo-clair.png` (logo entier, extérieur de l'anneau transparent, centre clair conservé, pour le pied de page), `symbole.png` et `symbole-64/180/512.png` (le même logo entier en carré, pour le bandeau et l'icône du site), `anneau.png` (l'anneau seul, non utilisé). La variante carrée à la feuille `images/6817aee43100005fc5761b66.png` n'est plus utilisée.
+Détourés par `outils/logo.mjs` à partir du logo rond `images/logo-rond-2026-12.png`, envoyé par le client le 12 décembre 2026 (anneau de vagues, « RAP ÉNERGIES » et filet tricolore au centre, fond blanc opaque ; il remplace la version du 6 novembre 2026, `images/68225512310000ec387824ff.png`, gardée dans le dépôt) : `logo.png` et `logo-clair.png` (logo entier, extérieur de l'anneau transparent, centre clair conservé, pour le pied de page), `symbole.png` et `symbole-64/180/512.png` (le même logo entier en carré, pour le bandeau et l'icône du site), `anneau.png` (l'anneau seul, non utilisé). La variante carrée à la feuille `images/6817aee43100005fc5761b66.png` n'est plus utilisée.
 
 ## Photos candidates écartées
 
